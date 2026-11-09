@@ -10,10 +10,7 @@ fn version_flag_prints_build_version() {
         .expect("run rust-version --version");
     assert!(out.status.success());
     let stdout = String::from_utf8(out.stdout).expect("utf8");
-    assert_eq!(
-        stdout.trim(),
-        format!("rust-version {}", env!("BUILD_VERSION"))
-    );
+    assert_eq!(stdout.trim(), format!("rust-version {}", env!("BUILD_VERSION")));
 }
 
 #[test]
